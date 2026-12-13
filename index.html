@@ -1,18 +1,11 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<details id="importBloc" style="position:relative;z-index:50;margin:12px 16px;font-family:system-ui,sans-serif;font-size:14px;color:#f5e6da;background:#2a1a12;padding:10px 14px;border-radius:12px">
-  <summary>Importer ma liste de cartes</summary>
-  <p style="margin:8px 0">Colle ici le code de ta liste : les cartes listées seront cochées, les autres décochées.</p>
-  <textarea id="codeImport" rows="3" style="width:100%;box-sizing:border-box;font:13px monospace;background:#1a0f0a;color:#f5e6da;border:1px solid #5a3a28;border-radius:8px;padding:8px"></textarea>
-  <button id="btnImport" type="button" style="margin-top:8px;padding:8px 14px;background:#ff9f43;color:#1a0f0a;border:0;border-radius:8px;font-weight:700">Importer</button>
-  <span id="msgImport" style="margin-left:10px;color:#f5e6da"></span>
-</details>
 <title>Cote de mes cartes Pokémon</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
 <style>
 /* Layout: fond illustré flou qui tourne (5 scènes) ; chaque scène impose son thème de couleurs. Panneaux en verre dépoli par-dessus.
-   Onglets : Vitrine (cartes surveillées, holo), Graphiques, Pokédex (une extension à la fois, grille d'images de cartes). */
+   Onglets : Vitrine (cartes surveillées, holo), Graphiques. */
 :root {
   /* Thème par défaut = Forêt aux lucioles */
   --bg: #06201d;
@@ -256,7 +249,7 @@ details[open] summary::before { content: "− "; }
 <div class="wrap">
   <header>
     <div>
-      <div class="eyebrow">30e Anniversaire · Nuit Noire · Méga-Évolution</div>
+      <div class="eyebrow">30e Anniversaire · Nuit Noire · Règne Delta</div>
       <h1>Ma vitrine de cartes</h1>
     </div>
     <div class="head-right">
@@ -269,7 +262,6 @@ details[open] summary::before { content: "− "; }
   <nav class="tabs" role="tablist" aria-label="Vues">
     <button class="tab" role="tab" id="tab-cartes" aria-selected="true" aria-controls="vitrine">Vitrine</button>
     <button class="tab" role="tab" id="tab-graphiques" aria-selected="false" aria-controls="charts">Graphiques</button>
-    <button class="tab" role="tab" id="tab-pokedex" aria-selected="false" aria-controls="pokedex">Pokédex</button>
   </nav>
 
   <section class="showcase" id="vitrine" role="tabpanel" aria-labelledby="tab-cartes">
@@ -278,30 +270,7 @@ details[open] summary::before { content: "− "; }
 
   <section class="charts" id="charts" role="tabpanel" aria-labelledby="tab-graphiques" hidden></section>
 
-  <section class="dex" id="pokedex" role="tabpanel" aria-labelledby="tab-pokedex" hidden>
-    <div class="sets" id="sets" role="group" aria-label="Extension"></div>
-    <div class="dex-sum" id="dex-sum"></div>
-    <div class="rar-row" id="rar-row"></div>
-    <div class="dex-bar glass">
-      <div class="chips" role="group" aria-label="Afficher">
-        <button class="chip" data-f="all" aria-pressed="true">Toutes</button>
-        <button class="chip" data-f="own" aria-pressed="false">Possédées</button>
-        <button class="chip" data-f="miss" aria-pressed="false">Manquantes</button>
-      </div>
-      <div class="chips" role="group" aria-label="Trier">
-        <button class="chip" data-s="num" aria-pressed="true">N°</button>
-        <button class="chip" data-s="price" aria-pressed="false">Prix</button>
-      </div>
-      <input class="search" id="dex-q" type="search" placeholder="Chercher un Pokémon" aria-label="Chercher une carte par nom">
-      <span class="spacer"></span>
-      <button class="edit-toggle" id="dex-edit" aria-pressed="false">Cocher mes nouvelles cartes</button>
-    </div>
-    <p class="dex-hint glass" id="dex-hint" hidden>Mode coche activé : <b>touchez une carte</b> pour la passer de manquante à possédée, ou l'inverse. Le changement est enregistré tout de suite.</p>
-    <div id="dex-list"><div class="empty-state glass">Le Pokédex apparaît ici dès qu'il est chargé.</div></div>
-  </section>
-
   <p class="note glass" id="note-vitrine"><b>Comment lire la vitrine.</b> Passez la souris ou le doigt sur une carte pour la faire briller, touchez-la pour l'agrandir. Le prix affiché est la moyenne des ventes Cardmarket sur 7 jours, en euros. Le prix est relevé chaque matin dans le guide des prix officiel de Cardmarket ; la page le lit toute seule à l'ouverture. Les pastilles comparent ce prix au relevé précédent et à la moyenne sur 30 jours. Les photos sont les vôtres ; gardez cette page privée.</p>
-  <p class="note glass" id="note-dex" hidden><b>D'où viennent les prix du Pokédex.</b> Chaque matin, le prix de vente moyen Cardmarket de chaque carte, possédée ou manquante, est relevé chaque matin ; la page le lit toute seule à l'ouverture. Les cartes marquées <b>Suivie</b> sont celles de votre vitrine : elles gardent leur moyenne 7 jours, pour avoir le même prix partout.</p>
   <input type="file" id="picker" accept="image/*" hidden>
 </div>
 
@@ -449,134 +418,7 @@ function render() {
       <div class="src">${h.length < 2 ? `${h.length} relevé pour l'instant : la courbe se dessine à partir du 2e.` : `${h.length} relevés depuis le ${fmtDate(h[0].d)}`}</div>
     </article>`;
   }).join("");
-  renderDex();
 }
-
-// ---------- Pokédex ----------
-const RNAME = { "C": "Commune", "U": "Peu commune", "R": "Rare", "H": "Holo", "DR": "Double rare", "IR": "Illustration rare", "UR": "Ultra rare", "SIR": "Illustration spéciale", "MHR": "Méga hyper rare", "FR": "Futuriste", "-": "Pikachu spécial", "Secrète": "Classique", "RGB": "Mew RGB" };
-const RORDER = ["C", "U", "R", "H", "-", "DR", "IR", "UR", "SIR", "FR", "MHR", "Secrète", "RGB"];
-const SECTIONS = { main: "Set principal", classic: "Collection classique", rgb: "Mew RGB" };
-let sets = [], curSet = "30C", dexFilter = "all", dexSort = "num", dexQ = "", dexEdit = false, dexErr = "";
-try { const s = JSON.parse(localStorage.getItem("dex") || "null"); if (s) { curSet = s.set || curSet; dexFilter = s.f || dexFilter; dexSort = s.s || dexSort; } } catch (e) {}
-const saveDexPrefs = () => { try { localStorage.setItem("dex", JSON.stringify({ set: curSet, f: dexFilter, s: dexSort })); } catch (e) {} };
-
-function watched(setName) {
-  const s = new Set();
-  cards.forEach(c => { if ((c.set || "") === setName) s.add(String(c.number || "")); });
-  return s;
-}
-function setStats(st) {
-  const cs = st.cards || [], own = cs.filter(c => c.own);
-  const value = own.reduce((a, c) => a + (c.price || 0), 0);
-  const top = own.slice().sort((a, b) => (b.price || 0) - (a.price || 0))[0];
-  const missValue = cs.filter(c => !c.own).reduce((a, c) => a + (c.price || 0), 0);
-  return { total: cs.length, own: own.length, value, top, missValue };
-}
-function renderDex() {
-  const setsEl = document.getElementById("sets"), list = document.getElementById("dex-list");
-  if (!sets.length) { list.innerHTML = `<div class="empty-state glass">${db ? "Chargement du Pokédex…" : "Le Pokédex n'est pas accessible depuis cet affichage. Ouvrez la page connecté à votre compte Claude."}</div>`; return; }
-  if (!sets.find(s => s.id === curSet)) curSet = sets[0].id;
-  setsEl.innerHTML = sets.map(s => {
-    const k = setStats(s), p = k.total ? Math.round(k.own / k.total * 100) : 0;
-    return `<button class="setbtn glass" data-set="${esc(s.id)}" aria-pressed="${s.id === curSet}">
-      <span class="t">${esc(s.name)}</span><span class="c">${esc(s.code || "")}</span>
-      <span class="track" role="img" aria-label="${k.own} cartes sur ${k.total}"><span style="width:${p}%"></span></span>
-      <span class="s"><span><b>${k.own}</b>/${k.total} · ${p} %</span><span><b>${fmt(k.value)}</b></span></span>
-    </button>`;
-  }).join("");
-  const st = sets.find(s => s.id === curSet), k = setStats(st), cs = st.cards || [];
-  document.getElementById("dex-sum").innerHTML = `
-    <div class="stat glass hi"><span class="k">Valeur de mes cartes</span><span class="v">${fmt(k.value)}</span><span class="n">prix du ${fmtDate(st.priceDate)}</span></div>
-    <div class="stat glass"><span class="k">Complétion</span><span class="v">${k.own} <small>/ ${k.total}</small></span><span class="n">${Math.round(k.own / (k.total || 1) * 100)} % · ${k.total - k.own} à trouver</span></div>
-    <div class="stat glass"><span class="k">Ma plus chère</span><span class="v">${k.top ? fmt(k.top.price) : "—"}</span><span class="n">${k.top ? esc(k.top.name) + " " + esc(k.top.num) : "Aucune carte"}</span></div>
-    <div class="stat glass"><span class="k">Pour compléter</span><span class="v">${fmt(k.missValue)}</span><span class="n">au prix moyen actuel</span></div>
-    ${dexErr ? `<div class="stat glass" style="grid-column:1/-1"><span class="msg">${esc(dexErr)}</span></div>` : ""}`;
-  const rars = RORDER.filter(r => cs.some(c => c.rar === r)).concat([...new Set(cs.map(c => c.rar))].filter(r => !RORDER.includes(r)));
-  document.getElementById("rar-row").innerHTML = rars.map(r => { const all = cs.filter(c => c.rar === r); return `<span class="rchip">${esc(RNAME[r] || r)} <b>${all.filter(c => c.own).length}/${all.length}</b></span>`; }).join("");
-  const seen = watched(st.name);
-  const q = dexQ.trim().toLowerCase();
-  const keep = c => (dexFilter === "own" ? c.own : dexFilter === "miss" ? !c.own : true) && (!q || c.name.toLowerCase().includes(q) || c.num.includes(q));
-  const sorter = dexSort === "price" ? (a, b) => (b.price || 0) - (a.price || 0) : (a, b) => a.n - b.n;
-  const groups = dexSort === "price" ? [["all", ""]] : Object.entries(SECTIONS).filter(([s]) => cs.some(c => c.sec === s));
-  const html = groups.map(([sec, title]) => {
-    const inSec = sec === "all" ? cs : cs.filter(c => c.sec === sec);
-    const shown = inSec.filter(keep).sort(sorter);
-    if (!shown.length) return "";
-    const head = groups.length > 1 ? `<h2>${esc(title)} <span>${inSec.filter(c => c.own).length}/${inSec.length}</span></h2>` : "";
-    return `<section class="dex-section">${head}<div class="grid-dex">${shown.map(c => tile(st, c, seen.has(c.num))).join("")}</div></section>`;
-  }).join("");
-  list.className = dexEdit ? "editing" : "";
-  list.innerHTML = html ? `<div class="dex">${html}</div>` : `<div class="empty-state glass">${dexFilter === "miss" && !q ? "Il ne vous manque aucune carte. Extension complète !" : "Aucune carte ne correspond."}</div>`;
-  document.querySelectorAll(".chip[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === dexFilter));
-  document.querySelectorAll(".chip[data-s]").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === dexSort));
-}
-// ---------- Images des cartes (API pokemontcg.io, par nom et numéro) ----------
-const API_SETS = { "30C": ["me55", "me55c"], "NN": ["me5"], "ME": ["me1"] };
-const cardImgs = {}, imgEnCours = {};
-const normNom = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
-const numPart = s => String(s || "").split("/")[0].replace(/^0+/, "");
-function appliquerImages(st, map) {
-  st.cards.forEach(c => { const u = map[normNom(c.name) + "|" + numPart(c.num)] || map[normNom(c.name)]; if (u) cardImgs[st.id + ":" + c.n] = u; });
-  renderDex();
-}
-async function chargerImages(st) {
-  if (!API_SETS[st.id] || imgEnCours[st.id]) return;
-  imgEnCours[st.id] = true;
-  const cle = "pokedex-img-v2-" + st.id;
-  let cache = null;
-  try { cache = JSON.parse(localStorage.getItem(cle) || "null"); } catch (e) {}
-  if (cache && Date.now() - cache.t < 864e5) { appliquerImages(st, cache.map); return; }
-  const map = {}, nb = {};
-  try {
-    for (const id of API_SETS[st.id]) {
-      const r = await fetch(`https://api.pokemontcg.io/v2/cards?q=set.id:${id}&select=name,number,images&pageSize=250`);
-      if (!r.ok) throw new Error(String(r.status));
-      const j = await r.json();
-      for (const k of j.data) {
-        const u = (k.images && (k.images.large || k.images.small)) || null, n = normNom(k.name);
-        map[n + "|" + numPart(k.number)] = u;
-        nb[n] = (nb[n] || 0) + 1;
-        if (nb[n] === 1) map[n] = u; else delete map[n];
-      }
-    }
-  } catch (e) { imgEnCours[st.id] = false; return; }
-  try { localStorage.setItem(cle, JSON.stringify({ t: Date.now(), map })); } catch (e) {}
-  appliquerImages(st, map);
-}
-function imgPath(st, c) { return `img/${st.id}/${String(c.n).padStart(3, "0")}.webp?v=hd`; }
-function tile(st, c, seen) {
-  const label = `${c.name} ${c.num}, ${c.own ? "possédée" : "manquante"}${c.price != null ? ", " + fmt(c.price) : ""}`;
-  return `<button class="dc${c.own ? "" : " miss"}" data-card="${esc(st.id)}:${c.n}" aria-label="${esc(label)}${dexEdit ? ". Toucher pour changer." : ". Agrandir."}"${dexEdit ? ` aria-pressed="${!!c.own}"` : ""}>
-    <span class="pic">${cardImgs[st.id + ":" + c.n] ? `<img src="${esc(cardImgs[st.id + ":" + c.n])}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">` : `<span class="ph-card"><span class="ph-name">${esc(c.name)}</span><span class="ph-num">${esc(c.num)}</span></span>`}${seen ? '<span class="seen">Suivie</span>' : ""}</span>
-    <span class="meta"><span class="no">${esc(c.num)}</span><span class="pr">${c.price != null ? fmt(c.price) : "—"}</span></span>
-  </button>`;
-}
-document.getElementById("sets").addEventListener("click", e => { const b = e.target.closest("[data-set]"); if (!b) return; curSet = b.dataset.set; saveDexPrefs(); renderDex(); });
-document.querySelectorAll(".chip[data-f]").forEach(b => b.addEventListener("click", () => { dexFilter = b.dataset.f; saveDexPrefs(); renderDex(); }));
-document.querySelectorAll(".chip[data-s]").forEach(b => b.addEventListener("click", () => { dexSort = b.dataset.s; saveDexPrefs(); renderDex(); }));
-document.getElementById("dex-q").addEventListener("input", e => { dexQ = e.target.value; renderDex(); });
-document.getElementById("dex-edit").addEventListener("click", e => {
-  dexEdit = !dexEdit; e.currentTarget.setAttribute("aria-pressed", dexEdit);
-  e.currentTarget.textContent = dexEdit ? "Terminer" : "Cocher mes nouvelles cartes";
-  document.getElementById("dex-hint").hidden = !dexEdit; renderDex();
-});
-let saving = Promise.resolve();
-document.getElementById("dex-list").addEventListener("click", e => {
-  const t = e.target.closest("[data-card]"); if (!t) return;
-  const [sid, n] = t.dataset.card.split(":"); const st = sets.find(s => s.id === sid); if (!st) return;
-  const c = st.cards.find(x => x.n === +n); if (!c) return;
-  if (!dexEdit) { openDexZoom(st, c); return; }
-  if (!db) return;
-  // Les données reçues de la base sont en lecture seule : on construit une nouvelle liste au lieu de modifier la carte.
-  const prev = st.cards;
-  const next = prev.map(x => x.n === c.n ? { ...x, own: !x.own } : { ...x });
-  st.cards = next; dexErr = ""; renderDex();
-  saving = saving.then(() => db.doc("sets/" + sid).update({ cards: next })).catch(() => {
-    const cur = sets.find(s => s.id === sid);
-    if (cur && cur.cards === next) cur.cards = prev;
-    dexErr = "Changement non enregistré. Vérifiez votre connexion et réessayez."; renderDex();
-  });
-});
 
 // ---------- Effet holo et agrandissement ----------
 function tilt(el, e) {
@@ -603,10 +445,6 @@ function showZoom(src, alt, hue, cap) {
 function openZoom(id) {
   const c = cards.find(x => x.id === id); if (!c || !c.photo) return;
   showZoom(c.photo, `Photo de ma carte ${c.name} ${c.number}`, HUES[c.id] ?? 220, "");
-}
-function openDexZoom(st, c) {
-  showZoom(cardImgs[st.id + ":" + c.n] || null, `${c.name} ${c.num}`, BGS[bgIndex].hue,
-    `<span class="name">${esc(c.name)}</span><span class="sub">${esc(c.num)} · ${esc(st.name)} · ${esc(RNAME[c.rar] || c.rar)}</span><span class="price">${c.price != null ? fmt(c.price) : "—"}</span><span class="sub">${c.own ? "Dans ma collection" : "Il me manque cette carte"}</span>`);
 }
 function closeZoom() { zoom.hidden = true; zoomCard.innerHTML = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
 document.getElementById("zoom-close").addEventListener("click", closeZoom);
@@ -660,23 +498,29 @@ picker.addEventListener("change", async () => {
 });
 
 // ---------- Onglets ----------
-const tabs = [["tab-cartes", "vitrine"], ["tab-graphiques", "charts"], ["tab-pokedex", "pokedex"]];
+const tabs = [["tab-cartes", "vitrine"], ["tab-graphiques", "charts"]];
 function showTab(id) {
   tabs.forEach(([t, p]) => { const on = t === id; document.getElementById(t).setAttribute("aria-selected", on); document.getElementById(p).hidden = !on; });
-  document.getElementById("note-vitrine").hidden = id === "tab-pokedex";
-  document.getElementById("note-dex").hidden = id !== "tab-pokedex";
   try { localStorage.setItem("vue", id); } catch (e) {}
 }
 tabs.forEach(([t]) => document.getElementById(t).addEventListener("click", () => showTab(t)));
 if (location.hash === "#graphiques") showTab("tab-graphiques");
-else if (location.hash === "#pokedex") showTab("tab-pokedex");
 else { try { const v = localStorage.getItem("vue"); if (v && document.getElementById(v)) showTab(v); } catch (e) {} }
 
-// ---------- Prix du jour : lus depuis le dépôt GitHub (pokedex_prices.json) ----------
-const PRIX_URL = "https://raw.githubusercontent.com/Kira4194/pokemon-watch/main/pokedex_prices.json";
-const PRICE_SOURCE = "Cardmarket, prix de vente moyen (guide des prix officiel, relevé GitHub)";
-let mcp = null, syncStarted = false, syncRetried = false, syncMsg = "", syncAction = null;
-const firstLoad = { cards: false, sets: false };
+// ---------- Prix du jour : lus depuis le dépôt GitHub (history.csv) ----------
+const HISTO_URL = "https://raw.githubusercontent.com/Kira4194/pokemon-watch/main/history.csv";
+// carte de la vitrine -> nom utilisé par le relevé (cards.csv)
+const SUIVI = {
+  "ectoplasma-154": "Ectoplasma ex 30e anniversaire 154/128",
+  "mew-158": "Mew ex 30e anniversaire 158/128",
+  "nymphali-153": "Nymphali ex 30e anniversaire 153/128",
+  "mew-152": "Mew ex 30e anniversaire 152/128",
+  "mega-darkrai-116": "Méga Darkrai ex Nuit Noire 116/84",
+  "mega-lugulabre-115": "Méga Lugulabre ex Nuit Noire 115/84",
+  "rayquaza-ex-177": "Rayquaza-EX 30e anniversaire 85/124",
+  "groudon-111": "Groudon Règne Delta 111/103",
+};
+let syncStarted = false, syncMsg = "", syncAction = null;
 function setSync(text, action) { syncMsg = text || ""; syncAction = action || null; renderSync(); }
 function renderSync() {
   const el = document.getElementById("sync");
@@ -688,65 +532,45 @@ document.addEventListener("click", e => {
   if (e.target && e.target.id === "sync-btn" && syncAction) { const a = syncAction; setSync(syncMsg); a.run(); }
 });
 
-
-async function syncFromGmail(fromClick) {
-  if (!db) return;
-  setSync("Recherche des prix du jour…");
-  let p;
-  try { p = await (await fetch(PRIX_URL, { cache: "no-cache" })).json(); }
-  catch (err) { return setSync("Prix indisponibles pour le moment : affichage du dernier relevé.", { label: "Réessayer", run: () => syncFromGmail(true) }); }
-  let n = 0;
-  for (const st of sets) {
-    const prix = (p.sets || {})[st.id]; if (!prix) continue;
-    let change = false;
-    const next = st.cards.map(c => {
-      const v = prix[String(c.n)];
-      if (v != null && v !== c.price) { change = true; return { ...c, price: v }; }
-      return { ...c };
-    });
-    if (change || st.priceDate !== p.date) {
-      n++;
-      try { await db.doc("sets/" + st.id).update({ cards: next, priceDate: p.date, priceSource: PRICE_SOURCE }); }
-      catch (err) { return setSync("Les nouveaux prix n'ont pas pu être enregistrés.", { label: "Réessayer", run: () => syncFromGmail(true) }); }
-    }
-  }
-  await syncVitrine();
-  setSync("Prix du " + fmtDate(p.date) + " chargés");
-}
-
-// Suivi quotidien des cartes de la vitrine marquées « suivi » : moyenne 7 jours Cardmarket
-const HISTO_URL = "https://raw.githubusercontent.com/Kira4194/pokemon-watch/main/history.csv";
+// Suivi quotidien : moyenne 7 jours Cardmarket de chaque carte de la vitrine
 async function syncVitrine() {
-  const suivies = cards.filter(c => c.suivi);
-  if (!suivies.length) return;
+  setSync("Recherche des prix du jour…");
   try {
     const r = await fetch(HISTO_URL, { cache: "no-cache" });
-    if (!r.ok) return;
+    if (!r.ok) throw new Error(String(r.status));
     const lignes = (await r.text()).split(/\r?\n/).map(l => l.split(","));
-    for (const c of suivies) {
+    let dernier = "";
+    for (const c of cards.slice()) {
+      const nom = SUIVI[c.id] || c.suivi;
+      if (!nom) continue;
       const jours = {};
-      let avg30 = c.avg30;
-      lignes.filter(l => l[2] === c.suivi).forEach(([d, , , source, v]) => {
-        if (source === "Cardmarket moyenne 7 j") jours[d] = +v;
+      (c.history || []).forEach(h => { jours[h.d] = h.v; });
+      let avg30 = c.avg30, trouve = false;
+      lignes.filter(l => l[2] === nom).forEach(([d, , , source, v]) => {
+        if (source === "Cardmarket moyenne 7 j") { jours[d] = +v; trouve = true; if (d > dernier) dernier = d; }
         if (source === "Cardmarket moyenne 30 j") avg30 = +v;
       });
+      if (!trouve) continue;
       const history = Object.keys(jours).sort().map(d => ({ d, v: jours[d] }));
-      if (history.length) await db.doc("cards/" + c.id).update({ history, avg7: history[history.length - 1].v, avg30 });
+      await db.doc("cards/" + c.id).update({ history, avg7: history[history.length - 1].v, avg30, source: "Cardmarket, moyenne 7 jours (relevé GitHub)" });
     }
-  } catch (e) {}
+    setSync(dernier ? "Prix du " + fmtDate(dernier) + " chargés" : "");
+  } catch (err) {
+    setSync("Prix indisponibles pour le moment : affichage du dernier relevé.", { label: "Réessayer", run: syncVitrine });
+  }
 }
 
 // ---------- Base locale (remplace la base de l'artefact) : données dans le navigateur ----------
 const localDb = (() => {
-  const listeners = { sets: [], cards: [] };
+  const listeners = { cards: [] };
   let store = null;
   let chargement = null;
   const load = () => chargement || (chargement = charger());
   const charger = async () => {
     try { store = JSON.parse(localStorage.getItem("pokedex-db-v2")); } catch (e) { store = null; }
     if (!store) {
-      const [s, v] = await Promise.all([fetch("data/sets.json").then(r => r.json()), fetch("data/vitrine.json").then(r => r.json())]);
-      store = { sets: Object.fromEntries(s.map(x => [x.id, x])), cards: Object.fromEntries(v.map(x => [x.id, x])) };
+      const v = await fetch("data/vitrine.json").then(r => r.json());
+      store = { cards: Object.fromEntries(v.map(x => [x.id, x])) };
     } else {
       // Ajoute les cartes apparues dans le dépôt, sans toucher à ce qui est déjà enregistré
       try {
@@ -759,7 +583,6 @@ const localDb = (() => {
   const sauver = () => { try { localStorage.setItem("pokedex-db-v2", JSON.stringify(store)); } catch (e) {} };
   const instantane = col => ({ docs: Object.entries(store[col]).map(([id, data]) => ({ id, data: () => JSON.parse(JSON.stringify(data)) })) });
   return {
-    lire: async (col, id) => { await load(); return JSON.parse(JSON.stringify(store[col][id])); },
     collection: col => ({
       onSnapshot: (cb, errCb) => { listeners[col].push(cb); load().then(() => cb(instantane(col))).catch(e => errCb && errCb(e)); }
     }),
@@ -776,48 +599,21 @@ const localDb = (() => {
 })();
 window.claude = { use: async nom => (nom === "db" ? localDb : null) };
 
-async function maybeStartSync(which) {
-  firstLoad[which] = true;
-  if (syncStarted || !firstLoad.cards || !firstLoad.sets) return;
-  syncStarted = true;
-  mcp = await window.claude.use("mcp");
-  syncFromGmail(false);
-}
-
 // ---------- Données ----------
 (async () => {
   db = window.claude ? await window.claude.use("db") : null;
   if (!db) {
     document.getElementById("vitrine").innerHTML = `<div class="empty-state glass">Les relevés ne sont pas accessibles depuis cet affichage. Ouvrez la page connecté à votre compte Claude.</div>`;
-    renderDex(); return;
+    return;
   }
   db.collection("cards").onSnapshot(snap => {
     cards = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
     render();
-    maybeStartSync("cards");
+    if (!syncStarted) { syncStarted = true; syncVitrine(); }
   }, () => { document.getElementById("vitrine").innerHTML = `<div class="empty-state glass">Impossible de charger la vitrine pour le moment. Rechargez la page dans quelques instants.</div>`; });
-  db.collection("sets").onSnapshot(snap => {
-    sets = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-    renderDex();
-    sets.forEach(chargerImages);
-    maybeStartSync("sets");
-  }, () => { document.getElementById("dex-list").innerHTML = `<div class="empty-state glass">Impossible de charger le Pokédex pour le moment. Rechargez la page dans quelques instants.</div>`; });
   assets = await window.claude.use("assets");
   if (assets) render();
 })();
-
-document.getElementById("btnImport").addEventListener("click", async () => {
-  const msg = document.getElementById("msgImport");
-  const voulues = new Set(document.getElementById("codeImport").value.split(/[\s,]+/).filter(Boolean));
-  try {
-    for (const id of ["30C", "NN", "ME"]) {
-      const st = await localDb.lire("sets", id);
-      const cards = st.cards.map(x => ({ ...x, own: voulues.has(id + ":" + x.n) }));
-      await localDb.doc("sets/" + id).update({ cards });
-    }
-    msg.textContent = "Liste importée.";
-  } catch (e) { msg.textContent = "Import impossible, réessaie."; }
-});
 </script>
 
 </body></html>

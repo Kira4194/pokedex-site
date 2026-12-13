@@ -575,7 +575,7 @@ const localDb = (() => {
       // Ajoute les cartes apparues dans le dépôt, sans toucher à ce qui est déjà enregistré
       try {
         const v = await fetch("data/vitrine.json", { cache: "no-cache" }).then(r => r.json());
-        v.forEach(x => { if (!store.cards[x.id]) store.cards[x.id] = x; });
+        v.forEach(x => { if (!store.cards[x.id]) store.cards[x.id] = x; else if (x.photo) store.cards[x.id].photo = x.photo; });
       } catch (e) {}
     }
     return store;
